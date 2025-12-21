@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
 		Route::get('/{user}/edit', [UserController::class, 'edit'])->name('users.edit')->can('edit_users');
 		Route::put('/{user}', [UserController::class, 'update'])->name('users.update')->can('edit_users');
 		Route::delete('/{user}', [UserController::class, 'destroy'])->name('users.destroy')->can('delete_users');
+		// Add your settings routes here
+	});
+
+	Route::prefix('products')->group(function () {
+		// Add your products routes here
+		Route::get('/', [ProductController::class, 'index'])->name('products.index')->can('view_products');
+		Route::post('/', [ProductController::class, 'store'])->name('products.store')->can('create_products');
+		Route::get('/create', [ProductController::class, 'create'])->name('products.create')->can('create_products');
+		Route::get('/{product}', [ProductController::class, 'show'])->name('products.show')->can('view_products');
+		Route::get('/{product}/edit', [ProductController::class, 'edit'])->name('products.edit')->can('edit_products');
+		Route::put('/{product}', [ProductController::class, 'update'])->name('products.update')->can('edit_products');
+		Route::delete('/{product}', [ProductController::class, 'destroy'])->name('products.destroy')->can('delete_products');
 		// Add your settings routes here
 	});
 });

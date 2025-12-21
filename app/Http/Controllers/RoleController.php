@@ -15,13 +15,14 @@ class RoleController extends Controller
 	public function index()
 	{
 		//
-		return Inertia::render('roles/index',
+		return Inertia::render(
+			'roles/index',
 			[
-				'roles' => Role::with('permissions')->paginate(10)->through(function($role){
+				'roles' => Role::with('permissions')->paginate(10)->through(function ($role) {
 					return [
 						'id' => $role->id,
 						'name' => $role->name,
-						'permissions' => $role->permissions->map(function($permission){
+						'permissions' => $role->permissions->map(function ($permission) {
 							return [
 								'id' => $permission->id,
 								'name' => $permission->name,
@@ -42,11 +43,12 @@ class RoleController extends Controller
 	public function create()
 	{
 		//
-		return Inertia::render('roles/create',
-		[
-			'permissions' => Permission::select('id','name', 'description')->get()
-		]
-	);
+		return Inertia::render(
+			'roles/create',
+			[
+				'permissions' => Permission::select('id', 'name', 'description')->get()
+			]
+		);
 	}
 
 	/**
@@ -88,22 +90,24 @@ class RoleController extends Controller
 	public function edit(Role $role)
 	{
 		//
-		return Inertia::render('roles/edit',
-		[
-			'role' => [
-				'id' => $role->id,
-				'name' => $role->name,
-				'description' => $role->description,
-				'permissions' => $role->permissions->map(function($permission){
-					return [
-						'id' => $permission->id,
-						'name' => $permission->name,
-						'description' => $permission->description,
-					];
-				}),
-			],
-			'permissions' => Permission::select('id','name', 'description')->get()
-		]);
+		return Inertia::render(
+			'roles/edit',
+			[
+				'role' => [
+					'id' => $role->id,
+					'name' => $role->name,
+					'description' => $role->description,
+					'permissions' => $role->permissions->map(function ($permission) {
+						return [
+							'id' => $permission->id,
+							'name' => $permission->name,
+							'description' => $permission->description,
+						];
+					}),
+				],
+				'permissions' => Permission::select('id', 'name', 'description')->get()
+			]
+		);
 	}
 
 	/**
@@ -136,7 +140,6 @@ class RoleController extends Controller
 	 */
 	public function destroy(Role $role)
 	{
-		//
 		$role->delete();
 
 		return to_route('roles.index')->with('message', 'Role deleted successfully.');

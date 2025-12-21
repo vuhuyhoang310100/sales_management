@@ -13,7 +13,7 @@ import {
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { Key, LayoutGrid, Lock, LockKeyhole, LockKeyholeIcon, User } from 'lucide-react';
+import { Boxes, Key, LayoutGrid, LockKeyholeIcon, User } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -40,7 +40,13 @@ const mainNavItems: NavItem[] = [
 		href: '/users',
 		icon: User,
 		permission: 'view_users',
-	}
+	},
+	{
+		title: 'Products',
+		href: '/products',
+		icon: Boxes,
+		permission: 'view_products',
+	},
 ];
 
 const footerNavItems: NavItem[] = [
