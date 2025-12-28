@@ -1,5 +1,4 @@
 import TablePagination from '@/components/table-pagination';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
 	Card,
@@ -19,25 +18,25 @@ import {
 import { usePermissions } from '@/hooks/user-permissions';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { User } from '@/types/user';
+import { Product } from '@/types/product';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 
 const breadcrumbs: BreadcrumbItem[] = [
 	{
-		title: 'Users',
-		href: '/users',
+		title: 'Products',
+		href: '/products',
 	},
 ];
 
-function deleteUser(id: number) {
-	if (confirm('Are you sure you want to delete this user?')) {
-		router.delete(`/users/${id}`);
+function deleteProduct(id: number) {
+	if (confirm('Are you sure you want to delete this product?')) {
+		router.delete(`/products/${id}`);
 	}
 }
 
-export default function Users({ users }: { users: User }) {
+export default function Products({ products }: { products: Product }) {
 	const { flash } = usePage<{ flash: { message?: string; error: string } }>()
 		.props;
 
@@ -51,14 +50,14 @@ export default function Users({ users }: { users: User }) {
 
 	return (
 		<AppLayout breadcrumbs={breadcrumbs}>
-			<Head title="Users" />
+			<Head title="Products" />
 			<div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
 				<Card>
 					<CardHeader className="flex items-center justify-between">
-						<CardTitle>Users Managements</CardTitle>
+						<CardTitle>Products Managements</CardTitle>
 						<CardAction>
-							{can('create_users') && (
-								<Link href={'/users/create'}>
+							{can('create_products') && (
+								<Link href={'/products/create'}>
 									<Button variant={'default'}>Add New</Button>
 								</Link>
 							)}
@@ -76,11 +75,9 @@ export default function Users({ users }: { users: User }) {
 										Name
 									</TableHead>
 									<TableHead className="font-bold text-white">
-										Email
+										Slug
 									</TableHead>
-									<TableHead className="font-bold text-white">
-										Roles
-									</TableHead>
+
 									<TableHead className="font-bold text-white">
 										Created At
 									</TableHead>
@@ -90,30 +87,21 @@ export default function Users({ users }: { users: User }) {
 								</TableRow>
 							</TableHeader>
 							<TableBody>
-								{users.data.map((user, index) => (
+								{products.data.map((product, index) => (
 									<TableRow
 										key={index + 1}
 										className="odd:bg-slate-100 dark:odd:bg-slate-800"
 									>
-										<TableCell>{user.id}</TableCell>
-										<TableCell>{user.name}</TableCell>
-										<TableCell>{user.email}</TableCell>
-										<TableCell className="flex flex-wrap items-center gap-2">
-											{user.roles.map((role, idx) => (
-												<Badge
-													key={idx}
-													variant={'outline'}
-													className="me-1"
-												>
-													{role}
-												</Badge>
-											))}
-										</TableCell>
-										<TableCell>{user.created_at}</TableCell>
+										<TableCell>{product.id}</TableCell>
+										<TableCell>{product.name}</TableCell>
+										<TableCell>{product.slug}</TableCell>
 										<TableCell>
-											{can('edit_users') && (
+											{product.created_at}
+										</TableCell>
+										<TableCell>
+											{can('edit_products') && (
 												<Link
-													href={`/users/${user.id}/edit`}
+													href={`/products/${product.id}/edit`}
 												>
 													<Button
 														variant={'outline'}
@@ -129,7 +117,9 @@ export default function Users({ users }: { users: User }) {
 													variant={'destructive'}
 													size={'sm'}
 													onClick={() =>
-														deleteUser(user.id)
+														deleteProduct(
+															product.id,
+														)
 													}
 												>
 													Delete
@@ -141,12 +131,12 @@ export default function Users({ users }: { users: User }) {
 							</TableBody>
 						</Table>
 					</CardContent>
-					{users.data.length > 0 ? (
+					{products.data.length > 0 ? (
 						<TablePagination
-							total={users.total}
-							from={users.from}
-							to={users.to}
-							links={users.links}
+							total={products.total}
+							from={products.from}
+							to={products.to}
+							links={products.links}
 						/>
 					) : (
 						<div className="flex h-full items-center justify-center">

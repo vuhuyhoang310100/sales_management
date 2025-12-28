@@ -28,7 +28,6 @@ class ProductController extends Controller
 		$products = $this->productService->getAllProducts(
 			$request->input('perPage', 10)
 		);
-		dd($products);
 		return Inertia::render('products/index', [
 			'products' => $products,
 			'filters' => $request->only('search', 'perPage'),
