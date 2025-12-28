@@ -1,0 +1,11 @@
+{
+  "name": "Authorization",
+  "alias": "authorization",
+  "description": "Authorization (permissions & roles)",
+  "keywords": [],
+  "active": true,
+  "version": "1.0",
+  "providers": [
+    "Modules\\Authorization\\app\\Providers\\AuthorizationServiceProvider"
+  ]
+}

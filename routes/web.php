@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\RoleController;
+use Modules\Authorization\Http\Controllers\PermissionController as ModulePermissionController;
+use Modules\Authorization\Http\Controllers\RoleController as ModuleRoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
@@ -16,24 +16,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 	Route::get('dashboard', function () {
 		return Inertia::render('dashboard');
 	})->name('dashboard');
-
-	Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index')->can('view_permissions');
-	Route::post('/permissions', [PermissionController::class, 'store'])->name('permissions.store')->can('create_permissions');
-	Route::put('/permissions/{permission}', [PermissionController::class, 'update'])->name('permissions.update')->can('edit_permissions');
-	Route::delete('/permissions/{permission}', [PermissionController::class, 'destroy'])->name('permissions.destroy')->can('delete_permissions');
-
-	//Routes prefix
-	Route::prefix('roles')->group(function () {
-		// Add your roles routes here
-		Route::get('/', [RoleController::class, 'index'])->name('roles.index')->can('view_roles');
-		Route::post('/', [RoleController::class, 'store'])->name('roles.store')->can('create_roles');
-		Route::get('/create', [RoleController::class, 'create'])->name('roles.create')->can('create_roles');
-		Route::get('/{role}', [RoleController::class, 'show'])->name('roles.show')->can('view_roles');
-		Route::get('/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit')->can('edit_roles');
-		Route::put('/{role}', [RoleController::class, 'update'])->name('roles.update')->can('edit_roles');
-		Route::delete('/{role}', [RoleController::class, 'destroy'])->name('roles.destroy')->can('delete_roles');
-		// Add your settings routes here
-	});
 
 	Route::prefix('users')->group(function () {
 		// Add your users routes here
